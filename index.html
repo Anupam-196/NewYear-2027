@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Year in a box</title>
+<meta name="claude:search" content="A New Year party game for a group of friends, together or in different cities. Players turn ten photos into a slideshow of their year, plan secret outings, write predictions and letters that stay sealed until a chosen date, and give favour cards. They can save it all as pictures, a PDF memory book and calendar dates. Marigold and red, with an illustrated post box. Also like a digital time capsule or a year-in-review game.">
+<meta property="og:title" content="Year in a box"><meta property="og:description" content="A New Year game for friends, together or in different cities.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc42e,#2b0917);--ink:light-dark(#3d0a1f,#ffe9bd);--card:light-dark(#fff6df,#43122a);--soft:light-dark(#ffdc7d,#5a1b38);--red:light-dark(#d3202f,#ff5a5f);--onred:light-dark(#fff6df,#2b0917);--line:light-dark(#3d0a1f33,#ffe9bd40);--mute:light-dark(#6b2f45,#e7bfae);--s1:light-dark(#ff8a1f,#8f2140);--s2:light-dark(#ffe08a,#c93a45);--s3:light-dark(#8fd6f5,#17303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Hind,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Shrikhand,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,8vw,52px)}h2{font-size:clamp(28px,6vw,38px)}h3{font-size:22px}
+p{margin:0 0 12px;max-width:62ch}
+main{max-width:1080px;margin:auto;padding:20px 16px 72px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:2px solid var(--ink);border-radius:999px;background:transparent;font-weight:600;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:var(--onred)}
+button.txt{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:6px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 0}
+label small,.hint{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+input,textarea,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 13px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:17px}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1080px;margin:auto;padding:12px 16px 0}
+.top button{min-height:44px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 40px;align-items:center}
+.hero svg{width:100%;max-height:48vh}
+.rounds{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:20px;padding:0;list-style:none}
+.rounds button{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;width:100%;height:100%;padding:16px;border:0;border-radius:20px;background:var(--card);text-align:left;font-weight:400}
+.rounds svg{width:58px;height:58px}
+.rounds b{display:block;font:400 21px/1.15 Shrikhand,Georgia,serif}
+.rounds span{font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chips button{min-height:44px;padding:6px 15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.env{position:relative;overflow:hidden;background:var(--card);border-radius:14px;padding:18px 18px 16px;min-height:136px}
+.env.shut::before{content:"";position:absolute;inset:0 0 auto;height:46px;background:var(--soft);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.shut::after{content:"";position:absolute;top:32px;left:calc(50% - 13px);width:26px;height:26px;border-radius:50%;background:var(--red)}
+.env.shut{padding-top:66px}
+.env p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
+.env b{font-size:18px}.env i{font-style:normal;font-size:15px;color:var(--mute);display:block}
+.env.fav{background:var(--red);color:var(--onred)}.env.fav i{color:inherit}.env.fav button{border-color:currentColor;margin-top:10px}
+.env.used{opacity:.62}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:14px}
+.slot{background:var(--card);border-radius:16px;padding:14px}
+.slot b{display:block;min-height:3em;line-height:1.3}
+.ph{position:relative;display:grid;place-items:center;aspect-ratio:4/3;margin:8px 0 0;border:2px dashed var(--line);border-radius:12px;overflow:hidden;cursor:pointer;font-weight:600;text-align:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer;margin:0}
+.ph:focus-within{outline:3px solid var(--red)}
+.prompt{background:var(--red);color:var(--onred);border-radius:18px;padding:20px;font:400 23px/1.2 Shrikhand,Georgia,serif;margin-top:14px}
+.sec{margin-top:36px}
+.count{font:400 clamp(44px,12vw,76px)/1 Shrikhand,Georgia,serif}
+details{background:var(--card);border-radius:16px;padding:6px 18px;margin-top:16px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+li{margin-bottom:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;z-index:9;font-weight:500}
+.over{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:var(--red);color:var(--onred);text-align:center}
+.over button{border-color:currentColor}
+#story{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--c);color:var(--k);overflow:hidden}
+.bars{display:flex;gap:4px;padding:14px 14px 0;position:relative;z-index:1}.bars i{flex:1;height:4px;border-radius:4px;background:currentColor;opacity:.28}.bars i.on{opacity:1}
+.slide{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:14px 22px;text-align:center}
+.slide .blob{position:absolute;width:120vmax;height:120vmax;border-radius:46% 54% 60% 40%;background:var(--d);left:28%;top:40%;z-index:0}
+.slide>*:not(.blob){position:relative}
+.slide img{max-width:min(88vw,620px);max-height:54vh;border:9px solid #fff;border-radius:4px;transform:rotate(var(--r))}
+.slide .big{font:400 clamp(28px,7vw,54px)/1.1 Shrikhand,Georgia,serif;max-width:17em;overflow-wrap:anywhere}
+.slide small{font-size:18px;font-weight:600;max-width:32em}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px);text-align:left}
+.sum div{background:var(--k);color:var(--c);border-radius:14px;padding:12px 14px;overflow-wrap:anywhere}.sum b{display:block;font:400 21px/1.15 Shrikhand,Georgia,serif}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:12px 16px 18px;position:relative;z-index:1}.nav button{border-color:currentColor}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:9px 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;color:inherit;text-decoration:none}.links a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.date{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:2px solid var(--line)}.date a{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.ph.wide{aspect-ratio:auto;min-height:64px;background:var(--card);padding:0 16px}
+.pic{width:100%;max-width:420px;display:block;border-radius:14px;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.slide img,.slide .big{animation:in .5s cubic-bezier(.2,.9,.3,1.2)}@keyframes in{from{opacity:0;translate:0 34px}}}
+</style></head><body>
+<header class="top" id="top"></header>
+<main id="app"></main>
+<div id="layer"></div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const LINK='';
+const HOSTED=!window.claude&&/^https?:$/.test(location.protocol),BASE=location.href.split('#')[0];
+const $=s=>document.querySelector(s),app=$('#app'),layer=$('#layer');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(b=>(b%36).toString(36)).join('');
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const nice=s=>{const [y,m,d]=String(s).split('-').map(Number);return y&&m&&d?new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'a later date'};
+const defYear=()=>{const d=new Date();return d.getFullYear()+(d.getMonth()>=9?1:0)};
+
+/* ---- content ---- */
+const PHOTOS=['A day I would live again','The best thing I ate','Someone who made my year','A place I had never been','The hardest I laughed','A small win nobody noticed','Something that did not go to plan','What an ordinary day looked like','Something I made, fixed or learned','The photo that sums up the year'];
+const WORDS=[['word','My word of the year'],['song','The song I played most'],['who','The person I saw most'],['done','What I am proudest of']];
+const PRED=['By next December, you will finally have stopped worrying about…','The thing you will not stop talking about in March is…','You will surprise us all by…','You will spend far too much money on…','The place you will visit and want to move to is…','A habit you will start, and actually keep, is…','You will send us a photo of…','You will say yes to…','You will finally say no to…','The best news you will bring us is…','You will teach the rest of us how to…','The story you will tell at next year’s party is…'];
+const FAV=['One airport pickup, at any hour','A home-cooked dinner of your choice','Two hours of help with something you keep putting off','A playlist made for one bad week','One call, no questions asked, at 2 AM','A handwritten postcard from my next trip','I plan the whole evening and you just turn up','A morning of looking after your pet, plants or place','One honest opinion, given kindly','A phone call every Sunday for a month','I join you for the thing nobody else will do','One parcel of snacks from my city'];
+const LET=['A moment this year when I was glad to know you was…','Something you do that you think nobody sees is…','I hope that by the time you read this…','When next year gets hard, remember…'];
+const AWARD=['Best plot twist','Most likely to become a film','Best supporting friend','Photo we all want to have been in','Quietest triumph','Best meal','The one that made us cry','Year we would swap for'];
+const R=[
+ ['sunrise','First sunrise','Everyone photographs the first sunrise from where they are.','<circle cx="29" cy="34" r="13" fill="#ffc42e"/><path d="M0 36h58v22H0z" fill="#d3202f"/><path d="M8 43h42M15 50h28" stroke="#fff6df" stroke-width="3" stroke-linecap="round"/><path d="M29 6v9M7 16l6 6M51 16l-6 6" stroke="#3d0a1f" stroke-width="4" stroke-linecap="round"/>','#8fd6f5'],
+ ['review','My year in ten photos','Add up to ten photos and play your year to the group.','<g transform="rotate(-9 29 29)"><path d="M10 9h36v40H10z" fill="#fff6df"/><path d="M14 13h28v24H14z" fill="#3d0a1f"/><path d="M14 37l10-13 8 8 4-5 6 10z" fill="#d3202f"/><circle cx="34" cy="20" r="4" fill="#ffc42e"/></g>','#ff9db0'],
+ ['surprise','Surprise outings','Each of you is dealt a part of the year and plans a secret.','<path d="M9 25h40v27H9z" fill="#d3202f"/><path d="M5 17h48v11H5z" fill="#ff6a5c"/><path d="M25 17h8v35h-8z" fill="#ffc42e"/><path d="M29 17C16 16 13 5 20 5s9 8 9 12c0-4 2-12 9-12s4 11-9 12z" fill="#3d0a1f"/>','#ffdc7d'],
+ ['predict','Predictions','Draw a card and predict a friend’s year. It stays sealed.','<circle cx="29" cy="25" r="19" fill="#8fd6f5"/><path d="M19 18a13 13 0 0 1 11-6" stroke="#fff6df" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 45h30l5 9H9z" fill="#3d0a1f"/>','#ffc9a3'],
+ ['favour','Favour cards','Give a friend one promise they can use any time in the year.','<g transform="rotate(8 29 29)"><path d="M6 16h46v26H6z" fill="#d3202f"/><path d="M38 16v26" stroke="#fff6df" stroke-width="3" stroke-dasharray="3 4"/><path d="M22 36c-12-8-7-15-3-14 2 0 3 2 3 3 0-1 1-3 3-3 4-1 9 6-3 14z" fill="#fff6df"/></g>','#ffdc7d'],
+ ['letter','Letters to each other','Write to one another now and read it at the end of the year.','<path d="M5 15h48v32H5z" fill="#fff6df"/><path d="M5 15l24 19 24-19z" fill="#ffc42e" stroke="#3d0a1f" stroke-width="2"/><circle cx="29" cy="33" r="6" fill="#d3202f"/>','#ff9db0']];
+const KIND={s:'Surprise outing',p:'Prediction',f:'Favour card',l:'Letter'};
+const PAL=[['#d3202f','#fff6df','#a80f25'],['#ffc42e','#3d0a1f','#ff9a1f'],['#8fd6f5','#3d0a1f','#5cbbe8'],['#ff9db0','#3d0a1f','#ff7391'],['#3d0a1f','#ffdc7d','#5f1533'],['#ff7a3d','#3d0a1f','#ffa05c']];
+
+/* ---- storage: text in localStorage, photos in IndexedDB, all on this device ---- */
+const KEY='yearbox1';let S={g:{},cur:null,d:{}},kept=true;
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch{kept=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));kept=true}catch{kept=false}};
+const mem=new Map;let idb=null;
+const openDb=new Promise(r=>{try{const q=indexedDB.open('yearbox1',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r();setTimeout(r,2500)}catch{r()}});
+const putPic=async(k,b)=>{await openDb;mem.set(k,b);try{idb?.transaction('p','readwrite').objectStore('p').put(b,k)}catch{}};
+const delPic=async k=>{await openDb;mem.delete(k);try{idb?.transaction('p','readwrite').objectStore('p').delete(k)}catch{}};
+const getPic=async k=>{await openDb;if(mem.has(k))return mem.get(k);if(!idb)return null;return new Promise(r=>{try{const q=idb.transaction('p').objectStore('p').get(k);q.onsuccess=()=>{if(q.result)mem.set(k,q.result);r(q.result||null)};q.onerror=()=>r(null)}catch{r(null)}})};
+const urls=new Map,url=(k,b)=>{const o=urls.get(k);if(o&&o.b===b)return o.u;if(o)URL.revokeObjectURL(o.u);const u=URL.createObjectURL(b);urls.set(k,{b,u});return u};
+
+/* ---- codes that travel through the group chat ---- */
+const XK='marigold-post-box';
+const sumOf=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36)};
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach((v,i)=>s+=String.fromCharCode(v^XK.charCodeAt(i%XK.length)));const t=btoa(s).replace(/=+$/,'');return 'BOX1:'+t+':'+sumOf(t)};
+const dec=(t,c)=>{if(sumOf(t)!==c)return null;try{const s=atob(t);return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,(ch,i)=>ch.charCodeAt(0)^XK.charCodeAt(i%XK.length))))}catch{return null}};
+const G=()=>S.g[S.cur]||null;
+const gcode=g=>enc({k:'g',id:g.id,n:g.n,y:g.y,o:g.o,p:g.p,q:g.q});
+const str=(v,n)=>String(v??'').slice(0,n),isD=v=>/^\d{4}-\d\d-\d\d$/.test(v);
+function take(text){
+ let got=0,bad=0,lost=0,joined=null;const list=[];
+ for(const m of String(text).matchAll(/BOX1:([A-Za-z0-9+\/]+)(?::([a-z0-9]+))?/g)){const o=m[2]?dec(m[1],m[2]):null;o?list.push(o):bad++}
+ list.sort((a,b)=>(b.k==='g')-(a.k==='g'));
+ for(const o of list){
+  if(o.k==='g'){
+   const id=str(o.id,20);if(!/^[a-z0-9]+$/.test(id)||!Array.isArray(o.p)){bad++;continue}
+   const g=S.g[id]||(S.g[id]={id,e:{},u:{},r:{},me:null,p:[]});
+   g.n=str(o.n,60);g.y=+o.y||defYear();g.o=isD(o.o)?o.o:g.y+'-12-31';g.q=+o.q||o.p.length;
+   const have=new Set(o.p.map(p=>str(p.n,30)));
+   g.p=[...o.p.slice(0,24).map(p=>({n:str(p.n,30),c:str(p.c,40)})),...g.p.filter(p=>!have.has(p.n))];
+   joined=id;continue}
+  const g=Object.hasOwn(S.g,o.g)?S.g[o.g]:null;if(!g){lost++;continue}
+  if(!KIND[o.k]||!/^[a-z0-9]+$/.test(o.i)){bad++;continue}
+  const old=g.e[o.i];if(old&&(old.c||0)>(+o.c||0))continue;if(!old||(old.c||0)<(+o.c||0))got++;
+  g.e[o.i]={k:o.k,g:g.id,i:o.i,f:str(o.f,30),t:str(o.t,30),o:isD(o.o)?o.o:g.o,b:str(o.b,6000),h:str(o.h,200),w:str(o.w,40),m:str(o.m,40),d:isD(o.d)?o.d:'',c:+o.c||0};
+ }
+ if(joined)S.cur=joined;save();return{got,bad,lost,joined}}
+const gameLink=()=>HOSTED?BASE:LINK;
+const tapLink=c=>HOSTED&&c.length<4000?BASE+'#'+c:'';
+
+/* ---- helpers ---- */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)};
+const dk=f=>[S.cur,G()?.me,view(),f].join('|');
+const dv=(f,z='')=>S.d[dk(f)]??z;
+const fld=(f,z)=>`id="f-${f}" data-f="${f}" value="${esc(dv(f,z))}"`;
+const area=(f,ph='')=>`<textarea id="f-${f}" data-f="${f}" placeholder="${esc(ph)}">${esc(dv(f))}</textarea>`;
+const clearD=(...f)=>{for(const x of f)delete S.d[dk(x)];save()};
+const others=g=>g.p.filter(p=>p.n!==g.me);
+const mine=(g,k)=>Object.values(g.e).filter(e=>e.k===k&&e.f===g.me);
+let extra='';                       // the "sealed, now share it" panel
+const views=['home','box',...R.map(r=>r[0])];
+const view=()=>{const h=location.hash.slice(1);return views.includes(h)?h:'home'};
+const go=v=>{extra='';if(view()===v)draw();else location.hash=v;scrollTo(0,0)};
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h};
+function deal(g){                   // same deal on every phone, without a server
+ const a=g.p.slice(0,g.q||g.p.length).map(p=>p.n).sort((x,y)=>hash(g.id+x)-hash(g.id+y)||(x<y?-1:1)),n=a.length,o={};
+ a.forEach((p,i)=>{let s=Math.floor(i*12/n),e=Math.max(s,Math.floor((i+1)*12/n)-1);if(n>12){s=i%12;e=s}
+  const mn=m=>new Date(2001,m,1).toLocaleDateString('en-GB',{month:'long'});
+  o[p]={a:`${g.y}-${pad(s+1)}-01`,z:ymd(new Date(g.y,e+1,0)),l:s===e?mn(s):mn(s)+' to '+mn(e)}});
+ for(const p of g.p)o[p.n]??={a:g.y+'-01-01',z:g.y+'-12-31',l:'any month of'};return o}
+const ring=(g,n)=>{const a=g.p.map(p=>p.n).sort((x,y)=>hash(g.id+'r'+x)-hash(g.id+'r'+y)||(x<y?-1:1));return a[(a.indexOf(n)+1)%a.length]};
+const BIG=5,need=g=>g.p.length>BIG?g.p.length:g.p.length*(g.p.length-1);
+const pick=(a,not)=>{const b=a.filter(x=>x!==not);return b[Math.floor(Math.random()*b.length)]};
+
+let whoOpen=false;
+const who=g=>g.me&&!whoOpen?`<p class="row" style="margin-top:6px"><span>Playing as <b>${esc(g.me)}</b></span><button class="txt" data-a="who">Someone else is playing</button></p>`:`<div class="card" style="margin-top:14px"><b>${g.me?'Who is playing now?':'Which one is you?'}</b><div class="chips">${g.p.map((p,i)=>`<button data-a="me" data-v="${i}" aria-pressed="${p.n===g.me}">${esc(p.n)}</button>`).join('')}</div></div>`;
+const toSel=(g,k)=>{const done=new Set(mine(g,k).map(e=>e.t)),l=others(g),rg=ring(g,g.me),cur=dv('to',(k==='l'&&g.p.length>BIG&&!done.has(rg)?rg:(l.find(p=>!done.has(p.n))||l[0])?.n));
+ return `<label for="f-to">For<select id="f-to" data-f="to">${l.map(p=>`<option value="${esc(p.n)}"${p.n===cur?' selected':''}>${esc(p.n)}${done.has(p.n)?' (one written)':''}</option>`).join('')}</select></label>`};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t),ml=(j,t)=>'mailto:?subject='+encodeURIComponent(j)+'&body='+encodeURIComponent(t);
+const sendLinks=(j,t)=>encodeURIComponent(t).length<7000?`<a href="${esc(wa(t))}" target="_blank" rel="noopener">WhatsApp</a>${encodeURIComponent(t).length<1900?`<a href="${esc(ml(j,t))}">Email</a>`:''}`:'';
+const shareBox=(title,msg,why,more='')=>`<div class="card" id="share" style="margin-top:18px"><h3>${esc(title)}</h3><p class="hint" style="margin-top:6px">${esc(why)}</p><textarea id="sharetxt" readonly aria-label="Message to share">${esc(msg)}</textarea><div class="row links"><button class="go" data-a="copy">Copy</button>${sendLinks('Year in a box',msg)}${more}</div></div>`;
+const envMsg=(g,e)=>{const h={s:`${e.f} has planned a surprise for ${nice(e.d)}. ${e.w}${e.m?', up to '+e.m+' each':''}.${e.h?' Clue: '+e.h:''}`,p:`${e.f} has made a prediction about ${e.t}. It opens on ${nice(e.o)}.`,f:`${e.f} has given ${e.t} a favour card.`,l:`${e.f} has written to ${e.t}. It opens on ${nice(e.o)}.`}[e.k];
+ const c=enc(e),t=tapLink(c);return t?`${h}\n\nTap to put it in your box, or paste this whole message into the game:\n${t}`:`${h}\n\nCopy this whole message into the box in our game:\n${c}`};
+const mineMsg=g=>{const l=Object.values(g.e).filter(e=>e.f===g.me),c=l.map(enc).join('\n');return `${g.me} has added ${l.length} to the ${g.n} box.\n\n${HOSTED?'Paste this whole message into the box in our game: '+BASE+'#box':'Copy this whole message into the box in our game:'}\n${c}`};
+const inviteMsg=g=>{const l=gameLink(),t=tapLink(gcode(g));if(t)return `You're invited to "${g.n}", our Year in a box for ${g.y}. Tap to join, then choose your name:\n${t}`;return `You're invited to "${g.n}", our Year in a box for ${g.y}.\n\n1. Open the game${l?': '+l:' (link to follow)'}\n2. Choose "Join with a code" and paste this whole message.\n\n${gcode(g)}`};
+
+const boxArt=`<svg viewBox="0 0 440 400" role="img" aria-label="A red post box in front of a rising sun, with letters going in"><circle cx="220" cy="214" r="168" fill="var(--s1)"/><circle cx="220" cy="214" r="126" fill="var(--s2)"/><path d="M0 330C90 296 150 322 220 316s140-22 220 12v72H0z" fill="var(--s3)"/><ellipse cx="236" cy="372" rx="112" ry="14" fill="#3d0a1f" opacity=".28"/><g transform="rotate(-14 150 70)"><path d="M96 34h104v70H96z" fill="#fff6df"/><path d="M96 34l52 40 52-40z" fill="#ffd257"/><circle cx="148" cy="73" r="10" fill="#d3202f"/></g><g transform="rotate(13 292 62)"><path d="M246 30h92v62h-92z" fill="#ffd9de"/><path d="M246 30l46 35 46-35z" fill="#ff9db0"/><circle cx="292" cy="64" r="9" fill="#3d0a1f"/></g><path d="M142 142c0-46 34-62 78-62s78 16 78 62z" fill="#e8323c"/><path d="M130 138h180v18H130z" fill="#a80f25"/><path d="M142 156h156v196H142z" fill="#d3202f"/><path d="M264 156h34v196h-34z" fill="#a80f25"/><path d="M152 156h12v196h-12z" fill="#ff6a5c"/><path d="M128 350h184v24H128z" fill="#3d0a1f"/><path d="M172 176h84v17h-84z" fill="#3d0a1f"/><path d="M180 168h66v17h-66z" fill="#fff6df"/><path d="M174 214h78v76h-78z" fill="#fff6df"/><text x="213" y="246" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="19" fill="#3d0a1f">Opens</text><text x="213" y="274" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="25" fill="#d3202f">31 Dec</text><circle cx="213" cy="318" r="7" fill="#ffd257"/></svg>`;
+
+/* ---- views ---- */
+let form=null;                      // null, 'new', 'join', 'people'
+function cover(){
+ const y=defYear();
+ app.innerHTML=`<section class="hero"><div><h1>Year in a box</h1><p style="margin-top:14px;font-size:19px">A New Year game for friends in one room or in six cities. Look back at ${y-1}, plan surprises for ${y}, and seal letters you open together at the end of it.</p>
+ <div class="row"><button class="go" data-a="form" data-v="new">Start a group</button><button data-a="form" data-v="join">Join with a code</button></div><div class="row" style="margin-top:4px"><button class="txt" data-a="sample">Look around a sample group</button></div></div>${boxArt}</section><section class="sec" id="form">${formHtml()}</section>`}
+function formHtml(){
+ if(form==='join')return `<div class="card"><h2>Join a group</h2><label for="join">Paste the whole invitation<textarea id="join"></textarea></label><div class="row"><button class="go" data-a="join">Join</button><button class="txt" data-a="form" data-v="">Cancel</button></div></div>`;
+ if(form==='new'){const y=defYear();return `<div class="card"><h2>Start a group</h2><div class="two"><div><label for="gn">Group name<input id="gn" maxlength="60" placeholder="College gang"></label><label for="go">Open the box on<input id="go" type="date" value="${y}-12-31" min="${today()}"></label></div><label for="gp">Everyone playing, one per line<small>Add a city after a comma if you like. Add everyone now, because the year is split between them.</small><textarea id="gp" placeholder="Asha, Bengaluru&#10;Kabir, London"></textarea></label></div><div class="row"><button class="go" data-a="make">Create the group</button><button class="txt" data-a="form" data-v="">Cancel</button></div></div>`}
+ return ''}
+const left=g=>{const [y,m,d]=g.o.split('-').map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+function home(g){
+ const n=Object.keys(g.e).length,d=left(g),t=g.p.length;
+ const st={sunrise:'',review:'',surprise:k('s')+' of '+t+' planned',predict:k('p')+' sealed',favour:k('f')+' given',letter:k('l')+' of '+need(g)+' sealed'};
+ function k(x){return Object.values(g.e).filter(e=>e.k===x).length}
+ app.innerHTML=`${g.sample?'<p class="hint">This is a sample group with made-up people. Start your own whenever you like.</p>':''}
+ <div class="two" style="align-items:end"><div><h1>${esc(g.n)}</h1><p style="margin-top:10px">${g.p.map(p=>esc(p.n)+(p.c?' in '+esc(p.c):'')).join(', ')}</p></div>
+ <div><div class="count">${d>0?d+(d===1?' day':' days'):'Open now'}</div><p style="margin:4px 0 0">${d>0?'until the box opens on '+nice(g.o):'The box opened on '+nice(g.o)}</p></div></div>
+ <div class="row"><button class="go" data-a="go" data-v="box">Open the box room (${n} inside)</button><button data-a="invite">Invite people</button><button data-a="form2">Add someone</button></div>${g.me&&!whoOpen?'':who(g)}${extra}
+ ${form==='people'?`<div class="card" style="margin-top:16px"><h3>Add someone</h3><div class="two"><label for="an">Name<input id="an" maxlength="30"></label><label for="ac">City<input id="ac" maxlength="40"></label></div><p class="hint" style="margin-top:10px">${Object.values(g.e).some(e=>e.k==='s')?'Someone has already planned a surprise, so everyone keeps their months and the new person can choose any month.':'The year is split again to include them.'} Send everyone a new invitation afterwards.</p><div class="row"><button class="go" data-a="addp">Add</button></div></div>`:''}
+ <ul class="rounds">${R.map(r=>`<li style="margin:0"><button data-a="go" data-v="${r[0]}"><svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" rx="14" fill="${r[4]}"/>${r[3]}</svg><div><b>${r[1]}</b><span>${r[2]}${st[r[0]]?'<br>'+st[r[0]]:''}</span></div></button></li>`).join('')}</ul>
+ <details><summary>How to play</summary><ul><li><b>In one room:</b> pass one phone around. Choose who is playing at the top of each round, and everything stays in this phone’s box.</li><li><b>On a video call:</b> everyone opens the game on their own phone. Share your screen when you play your ten photos.</li><li><b>Over a few days:</b> each of you plays when you have time and posts your sealed messages in the group chat.</li><li><b>A good order:</b> play the ten photos first, then the surprises, predictions and favour cards. Finish with the letters.</li><li><b>Smaller groups:</b> start another group with only those people. Each group has its own box.</li></ul></details>
+ <details><summary>Keeping your box for a year</summary><p>The box is saved only in this browser, and phones can clear that. Post every sealed message in your group chat, because that is the lasting copy. Paste them back in to rebuild the box on any phone.</p><p>Your photos aren’t in those messages. Make a memory book in the box room and send it to yourself.</p><p>The seal relies on trust. The game keeps letters closed until the date, but someone technical could open one early.</p><p>Photos stay on your own device and are never uploaded.</p></details>`}
+
+const head=(t,p)=>`<h1>${t}</h1><p style="margin-top:10px;font-size:18px">${p}</p>`;
+function sealed(e,g){e.c=Date.now();g.e[e.i]=e;save();
+ extra=shareBox(e.k==='f'?'Favour card ready':'Sealed and in your box',envMsg(g,e),'If anyone is on another phone, post this in the group chat. Still writing? Send everything together at the end.','<button data-a="mine">Send all of mine together</button>')}
+const nextR=v=>{const i=R.findIndex(r=>r[0]===v),n=R[i+1];return `<div class="sec row" style="justify-content:flex-end"><button data-a="go" data-v="${n?n[0]:'box'}">Next: ${n?n[1]:'The box'}</button></div>`};
+const rew=(e,g)=>e.f===g.me?`<button class="txt" data-a="rewrite" data-v="${e.i}">Write it again</button>`:'';
+
+const V={
+ sunrise(g){app.innerHTML=head('First sunrise',`On 1 January, everyone photographs the sunrise from where they are. Stand the same way in the same spot each year, and the photos line up.`)+who(g)+(g.me?`<div class="two sec"><div class="card"><h3>${esc(g.me)}’s sunrise</h3>${slot('sun','Choose a photo')}<label for="f-line">One line about the morning<input maxlength="80" ${fld('line')}></label><div class="row"><button class="go" data-a="postcard">Make a postcard</button></div></div><div id="out"></div></div>`:'')+(g.p.some(p=>p.c)?`<div class="card sec"><h3>The relay</h3><p style="margin-top:8px">Post your postcard in the group chat as soon as your sun is up. The group watches the new year arrive in ${g.p.filter(p=>p.c).map(p=>esc(p.c)).filter((c,i,a)=>a.indexOf(c)===i).join(', ')}.</p></div>`:'')},
+ review(g){const r=g.r[g.me]||{};app.innerHTML=head(`My ${g.y-1} in ten photos`,'Pick a photo for each line, or only for the ones you like. A line with no photo works too.')+who(g)+(g.me?`<div class="ph wide" style="margin-top:18px"><span>Add several photos at once</span><input type="file" multiple accept="image/jpeg,image/png,image/webp" id="ph-many" data-many aria-label="Add several photos at once"></div><div class="grid">${PHOTOS.map((t,i)=>`<div class="slot"><b>${t}</b>${slot(i,'Add a photo')}<input maxlength="90" aria-label="Caption: ${t}" placeholder="Your caption" id="f-c${i}" data-r="c${i}" value="${esc(r['c'+i])}"></div>`).join('')}</div>
+  <div class="card sec"><h3>Four last things</h3><div class="two">${WORDS.map(w=>`<label for="f-${w[0]}" style="margin-top:8px">${w[1]}<input maxlength="60" id="f-${w[0]}" data-r="${w[0]}" value="${esc(r[w[0]])}"></label>`).join('')}</div><label for="f-award">The group’s award for this year<small>Play the photos first, then let the others choose.</small><select id="f-award" data-r="award"><option value="">Not given yet</option>${AWARD.map(a=>`<option${a===r.award?' selected':''}>${a}</option>`).join('')}</select></label></div>
+  <div class="row"><button class="go" data-a="play">Play my year</button><button data-a="recap">Make a collage</button><button data-a="book">Make my memory book</button></div><div id="out"></div>`:'')},
+ surprise(g){const dl=deal(g),me=dl[g.me],m=mine(g,'s')[0];app.innerHTML=head('Surprise outings',`${g.y} is split between you. Plan one thing for the group in your part of the year. Everyone sees the date and the clue now, and the plan on the day.`)+who(g)+(me?`<div class="prompt">${esc(g.me)}, you have ${me.l} ${g.y}</div>${m&&!dv('again')?`<div class="card" style="margin-top:14px"><p>You have already planned one for ${nice(m.d)}.</p><button data-a="again">Replace it</button></div>`:`<div class="two sec" style="margin-top:14px"><div><label for="f-date">The date<input type="date" min="${me.a}" max="${me.z}" ${fld('date',me.a)}></label><label for="f-how">How you meet<select id="f-how" data-f="how">${['In person','On a video call','Some together, some on a call'].map(o=>`<option${o===dv('how')?' selected':''}>${o}</option>`).join('')}</select></label><label for="f-cost">Most it should cost each person<input maxlength="40" placeholder="₹2,000" ${fld('cost')}></label><label for="f-clue">A clue everyone can see<input maxlength="160" placeholder="Bring shoes you don't mind ruining" ${fld('clue')}></label></div><label for="f-body">The secret plan${area('body','What you will do, where, and what you need to book')}</label></div><div class="row"><button class="go" data-a="seal" data-v="s">Seal the surprise</button></div>`}`:'')+extra+`<div class="card sec"><h3>Who has which months</h3><div class="grid">${g.p.map(p=>{const e=Object.values(g.e).find(e=>e.k==='s'&&e.f===p.n);return `<div><b>${esc(p.n)}</b><br>${dl[p.n].l}${e?'<br><span class="hint">Planned for '+nice(e.d)+'</span>':''}</div>`}).join('')}</div></div>`},
+ predict(g){const c=dv('card',PRED[0]);app.innerHTML=head('Predictions','Choose a friend, draw a card and finish the sentence. Nobody reads it until the box opens.')+who(g)+(g.me&&others(g).length?`<div class="prompt">${esc(c)}</div><div class="row"><button data-a="drawp">Draw another card</button></div>${toSel(g,'p')}<label for="f-body">Your prediction${area('body')}</label><div class="row"><button class="go" data-a="seal" data-v="p">Seal the prediction</button></div>`:'')+extra},
+ favour(g){app.innerHTML=head('Favour cards',`Promise one thing a friend can ask for any time until ${nice(g.o)}. They see it straight away.`)+who(g)+(g.me&&others(g).length?`${toSel(g,'f')}<label for="f-body">I promise you<textarea id="f-body" data-f="body" placeholder="One airport pickup, at any hour">${esc(dv('body'))}</textarea></label><div class="row"><button data-a="drawf">Suggest one</button><button class="go" data-a="seal" data-v="f">Give the card</button></div>`:'')+extra},
+ letter(g){app.innerHTML=head('Letters to each other',`Write to one person at a time. They read it on ${nice(g.o)}.${g.p.length>BIG&&g.me?' Your group is large, so one letter each is plenty. Yours goes to '+esc(ring(g,g.me))+'.':''}`)+who(g)+(g.me&&others(g).length?`${toSel(g,'l')}<label for="f-body">Your letter${area('body','Dear…')}</label><div class="row"><button class="go" data-a="seal" data-v="l">Seal the letter</button></div><details><summary>Not sure how to start?</summary><ul>${LET.map(l=>`<li>${l}</li>`).join('')}</ul></details>`:'')+extra},
+ box(g){const all=Object.values(g.e),now=today(),sec=(t,l,f)=>l.length?`<div class="sec"><h2>${t}</h2><div class="grid">${l.map(f).join('')}</div></div>`:'';
+  const shut=e=>now<e.o,by=k=>all.filter(e=>e.k===k);
+  const let1=e=>shut(e)?`<div class="env shut"><b>${esc(e.f)} to ${esc(e.t)}</b><i>${KIND[e.k]}, opens ${nice(e.o)}</i>${rew(e,g)}</div>`:e.t===g.me||e.f===g.me?`<div class="env"><b>${esc(e.f)} to ${esc(e.t)}</b>${e.h?`<i>${esc(e.h)}</i>`:''}<p>${esc(e.b)}</p></div>`:`<div class="env shut"><b>${esc(e.f)} to ${esc(e.t)}</b><i>Choose ${esc(e.t)} above to read it</i></div>`;
+  app.innerHTML=head('The box',left(g)>0?`Everything your group has sealed or given. It opens on ${nice(g.o)}.`:'It is time. Choose your name and read what they wrote.')+who(g)+`<div class="row"><button data-a="jump" data-v="add">Add messages</button><button data-a="jump" data-v="keep">Save and send</button></div>`
+  +(all.length?'':'<p class="sec" style="font-size:19px">The box is empty. Play a round and it starts to fill.</p>')
+  +sec('Surprise outings',by('s').sort((a,b)=>a.d<b.d?-1:1),e=>shut(e)?`<div class="env shut"><b>${nice(e.d)}</b><i>Planned by ${esc(e.f)}. ${esc(e.w)}${e.m?', up to '+esc(e.m)+' each':''}</i>${e.h?`<p>${esc(e.h)}</p>`:''}${rew(e,g)}</div>`:`<div class="env"><b>${nice(e.d)}</b><i>Planned by ${esc(e.f)}</i><p>${esc(e.b)}</p></div>`)
+  +sec('Favour cards',by('f'),e=>`<div class="env fav${g.u[e.i]?' used':''}"><i>${esc(e.f)} promises ${esc(e.t)}</i><p style="font-weight:600;font-size:19px">${esc(e.b)}</p>${e.t===g.me?`<button data-a="use" data-v="${e.i}">${g.u[e.i]?'Undo, not used yet':'Mark as used'}</button>`:''}${g.u[e.i]?`<i>Used on ${nice(g.u[e.i])}</i>`:''}</div>`)
+  +sec('Predictions',by('p'),let1)+sec('Letters',by('l'),let1)
+  +`<div class="card sec" id="add"><label for="paste" style="margin:0">Add messages from the group chat<small>Paste one message, or the whole chat. The game finds what belongs in the box.</small><textarea id="paste" style="min-height:90px"></textarea></label><div class="row"><button class="go" data-a="paste">Add to the box</button></div></div>${extra}<div class="card" id="keep" style="margin-top:16px"><h3>Save and send</h3><p style="margin-top:6px">Keep your memories outside the game, on your phone, in WhatsApp or in your email.</p><div class="row" style="margin-top:4px"><button class="go" data-a="book">Make my memory book</button><button data-a="mine">Send what I sealed</button><button data-a="backup">Send myself the whole box</button></div></div><div id="out"></div><div class="card" style="margin-top:16px"><h3>Dates for your calendar</h3>${dates(g).map(d=>`<div class="date"><span><b>${nice(d.d)}</b><br>${esc(d.t)}</span><a href="${esc(gcal(d))}" target="_blank" rel="noopener">Google Calendar</a></div>`).join('')}<div class="row"><button data-a="ics">Save all dates as a file</button></div></div>`}};
+const dates=g=>[...Object.values(g.e).filter(e=>e.k==='s').sort((a,b)=>a.d<b.d?-1:1).map(e=>({d:e.d,t:`${e.f}’s surprise for ${g.n}`,x:[e.w,e.m&&'Up to '+e.m+' each',e.h&&'Clue: '+e.h].filter(Boolean).join('. ')})),{d:g.o,t:`Open our box: ${g.n}`,x:'Read your letters and predictions together.'}].map(d=>({...d,x:d.x+(gameLink()?' '+gameLink():'')}));
+const dn=(s,n=0)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n)).replace(/-/g,'')};
+const gcal=d=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(d.t)}&dates=${dn(d.d)}/${dn(d.d,1)}&details=${encodeURIComponent(d.x)}`;
+const icsText=g=>{const q=t=>t.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n'),fold=l=>{const o=[];let c='';for(const ch of l){if(new TextEncoder().encode(c+ch).length>73){o.push(c);c=' '}c+=ch}o.push(c);return o.join('\r\n')};
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Year in a box//EN',...dates(g).flatMap((d,i)=>['BEGIN:VEVENT',`UID:${g.id}-${i}-${dn(d.d)}@year-in-a-box`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART;VALUE=DATE:${dn(d.d)}`,`DTEND;VALUE=DATE:${dn(d.d,1)}`,'SUMMARY:'+q(d.t),'DESCRIPTION:'+q(d.x),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(d.t),'TRIGGER:-P7D','END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'};
+const slot=(k,t)=>`<div class="ph" data-ph="${k}"><span>${t}</span><input type="file" accept="image/jpeg,image/png,image/webp" id="ph-${k}" aria-label="${t}"></div>`;
+const pk=k=>[S.cur,G()?.me,k==='sun'?'sun':'r'+k].join('|');
+async function fillPics(){for(const el of document.querySelectorAll('[data-ph]')){const k=pk(el.dataset.ph),b=await getPic(k);if(b&&el.isConnected)showPic(el,k,b)}}
+function showPic(el,k,b){el.querySelector('img')?.remove();const i=new Image;i.alt='';i.src=url(k,b);el.prepend(i);if(el.dataset.ph!=='sun'&&!el.parentElement.querySelector('[data-mv]')){const m=document.createElement('select'),i0=+el.dataset.ph;m.dataset.mv=i0;m.id='mv-'+i0;m.setAttribute('aria-label','Move this photo to another line');m.innerHTML='<option value="">Move to another line</option>'+PHOTOS.map((p,j)=>j===i0?'':`<option value="${j}">${p}</option>`).join('');el.parentElement.append(m)}
+ if(!el.nextElementSibling?.matches('[data-a=rmpic]')){const x=document.createElement('button');x.className='txt';x.dataset.a='rmpic';x.textContent='Remove photo';el.after(x)}}
+
+function draw(){
+ const g=G(),v=view();
+ $('#top').innerHTML=g?`<button data-a="${v==='home'?'leave':'go'}" data-v="home">${v==='home'?'All groups':'Back to the rounds'}</button><b>${v==='home'?'':esc(g.n)}</b>`:'';
+ if(!g){cover();const l=Object.values(S.g);if(l.length)$('#form').insertAdjacentHTML('beforebegin',`<section class="sec"><h2>Your groups</h2><div class="grid">${l.map(x=>`<div class="card"><h3>${esc(x.n)}</h3><p class="hint" style="margin-top:4px">${x.p.length} people, ${Object.keys(x.e).length} in the box</p><div class="row"><button class="go" data-a="open" data-v="${x.id}">Open</button><button class="txt" data-a="del" data-v="${x.id}">Remove</button></div></div>`).join('')}</div></section>`)}
+ else if(v==='home')home(g);else{V[v](g);if(v!=='box')app.insertAdjacentHTML('beforeend',nextR(v));fillPics()}
+ if(!kept)app.insertAdjacentHTML('afterbegin','<p class="card">This browser isn’t saving the game, so copy every sealed message before you close the page.</p>')}
+
+/* ---- pictures ---- */
+const load=b=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=URL.createObjectURL(b)});
+async function shrink(file){const i=await load(file),s=Math.min(1,1100/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.84))}
+function cov(x,i,a,b,w,h){const s=Math.max(w/i.naturalWidth,h/i.naturalHeight),sw=w/s,sh=h/s;x.drawImage(i,(i.naturalWidth-sw)/2,(i.naturalHeight-sh)/2,sw,sh,a,b,w,h)}
+function wrap(x,t,a,b,w,lh,max){let l='',n=0;const put=s=>{x.fillText(s,a,b+n*lh);n++};for(const q of String(t).split(/\s+/)){if(l&&x.measureText(l+' '+q).width>w){if(n===max-1){while(l&&x.measureText(l+'…').width>w)l=l.slice(0,-1);put(l+'…');return n}put(l);l=q}else l=l?l+' '+q:q}if(l){while(x.measureText(l).width>w&&l.length>1)l=l.slice(0,-1);put(l)}return n}
+const SH='Shrikhand, Georgia, serif',HI='Hind, sans-serif';let last=null;
+const toBlob=(c,t,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),t,q));
+function keep(b,name,html){last={b,name};const f=new File([b],name,{type:b.type});let can=false;try{can=!!navigator.canShare?.({files:[f]})}catch{}
+ const pic=b.type.startsWith('image/'),what=pic?'picture':'book',t='My year, from Year in a box';
+ $('#out').innerHTML=`<div class="card" style="margin-top:16px">${html}<div class="row links">${can?'<button class="go" data-a="sendfile">Send to WhatsApp, email or Photos</button>':''}<button${can?'':' class="go"'} data-a="savefile">Save the ${what}</button>${can?'':`<a href="${esc(wa(t))}" target="_blank" rel="noopener">Open WhatsApp</a><a href="${esc(ml('My year in a box',t))}">Open email</a>`}</div><p class="hint" style="margin-top:10px">${can?'Choose yourself in WhatsApp to keep a copy there.':`Save the ${what} first, then attach it to a message to yourself.`}${pic?' On a phone, you can also press and hold the picture.':''}</p></div>`;$('#out').scrollIntoView({block:'nearest'})}
+async function out(c,name){const b=await toBlob(c,'image/jpeg',.9);keep(b,name,`<img class="pic" style="margin:0" alt="Your picture" src="${url('out',b)}">`)}
+async function saveFile(b,name){
+ if(window.claude){const d=await Promise.race([Promise.resolve(window.claude.use?.('downloads')??null).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),1500))]);
+  if(!d)return toast(b.type.startsWith('image/')?'Press and hold the picture, or right-click it, to save it.':'Files can’t be saved from this copy of the game. Ask whoever invited you for the website version.');
+  return d.save({filename:name,data:b}).then(()=>toast('Saved.'),()=>toast('It wasn’t saved. Try again.'))}
+ const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);toast('Saved to your downloads.')}
+/* a small PDF writer: one JPEG per page */
+async function pdf(pages){const te=new TextEncoder,parts=[],off=[];let n=0;const put=x=>{const b=typeof x==='string'?te.encode(x):x;parts.push(b);n+=b.length},ob=(i,x)=>{off[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')};
+ put('%PDF-1.4\n%\u00e2\u00e3\n');ob(1,['<</Type/Catalog/Pages 2 0 R>>']);ob(2,[`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`]);
+ for(let i=0;i<pages.length;i++){const c=pages[i],j=new Uint8Array(await (await toBlob(c,'image/jpeg',.86)).arrayBuffer()),w=595,h=Math.round(595*c.height/c.width),k=3+i*3,t=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+  ob(k,[`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`]);
+  ob(k+1,[`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,'\nendstream']);ob(k+2,[`<</Length ${t.length}>>stream\n${t}\nendstream`])}
+ const x=n;put(`xref\n0 ${off.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${off.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})}
+const leaf=(bg,h=1528)=>{const c=document.createElement('canvas');c.width=1080;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,1080,h);return[c,x]};
+function photoLeaf(im,big,small,i){const [bg,k]=PAL[i%PAL.length],[c,x]=leaf(bg),s=Math.min(900/im.naturalWidth,960/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s,a=(1080-w)/2,b=90+(960-h)/2;x.fillStyle='#fff';x.fillRect(a-16,b-16,w+32,h+32);x.drawImage(im,a,b,w,h);x.fillStyle=k;x.font='62px '+SH;const n=wrap(x,big,90,1190,900,70,3);if(small){x.font='500 36px '+HI;wrap(x,small,90,1190+n*70+6,900,44,1)}return c}
+function textLeaves(title,items){const out=[];let c,x,y;const open=()=>{[c,x]=leaf('#fff6df');x.fillStyle='#d3202f';x.fillRect(0,0,1080,26);x.fillStyle='#3d0a1f';x.font='66px '+SH;x.fillText(title,80,140);y=230;out.push(c)};open();
+ const line=(t,f,lh,col)=>{x.font=f;x.fillStyle=col;let l='';const put=()=>{if(y>1440){open();x.font=f;x.fillStyle=col}x.fillText(l,80,y);y+=lh;l=''};for(const para of String(t).split('\n')){for(let q of para.split(/\s+/)){while(x.measureText(q).width>920){let n=q.length;while(x.measureText(q.slice(0,n)).width>920)n--;if(l)put();l=q.slice(0,n);put();q=q.slice(n)}if(l&&x.measureText(l+' '+q).width>920)put();l=l?l+' '+q:q}put()}};
+ for(const [h,t] of items){if(y>1330)open();line(h,'600 34px '+HI,46,'#a80f25');line(t,'400 36px '+HI,50,'#3d0a1f');y+=30}return out}
+async function book(g){if(!g.me)return toast('Choose your name first.');toast('Making your book…');await fonts();const r=g.r[g.me]||{},pg=[],now=today();
+ const cov1=await collage(g);if(cov1)pg.push(cov1);let n=0;for(let i=0;i<10;i++){const b=await getPic(pk(i));if(b)pg.push(photoLeaf(await load(b),r['c'+i]||PHOTOS[i],r['c'+i]?PHOTOS[i]:'',++n))}
+ const caps=PHOTOS.map((p,i)=>[p,r['c'+i],i]),only=[];for(const [p,t,i] of caps)if(t&&!await getPic(pk(i)))only.push([p,t]);if(only.length)pg.push(...textLeaves(`More from ${g.y-1}`,only));
+ const s=await getPic(pk('sun'));if(s)pg.push(photoLeaf(await load(s),`First sunrise ${g.y}`,S.d[[S.cur,g.me,'sunrise','line'].join('|')]||'',n+1));
+ const e=Object.values(g.e),it=[...e.filter(e=>e.k==='s').sort((a,b)=>a.d<b.d?-1:1).map(e=>[`${nice(e.d)}, planned by ${e.f}`,now>=e.o?e.b:e.h?'Clue: '+e.h:'Still a surprise']),...e.filter(e=>e.k==='f'&&(e.t===g.me||e.f===g.me)).map(e=>[`${e.f} promises ${e.t}`,e.b+(g.u[e.i]?` (used on ${nice(g.u[e.i])})`:'')])];
+ if(it.length)pg.push(...textLeaves(`Our ${g.y}`,it));
+ const op=e.filter(e=>(e.k==='l'||e.k==='p')&&now>=e.o&&(e.t===g.me||e.f===g.me));if(op.length)pg.push(...textLeaves('From the box',op.map(e=>[`${e.f} to ${e.t}${e.k==='p'?': '+e.h:''}`,e.b])));
+ if(!pg.length)return toast('Add a photo, a caption or something for the box first.');
+ const b=await pdf(pg);keep(b,`my-${g.y-1}-memory-book.pdf`,`<h3>Your memory book is ready</h3><p style="margin:6px 0 0">${pg.length} ${pg.length===1?'page':'pages'}, as a PDF that opens on any phone.${e.some(x=>now<x.o)?' Sealed letters stay out of it until the box opens.':''}</p>`)}
+async function fonts(){try{await Promise.all([document.fonts.load('40px Shrikhand'),document.fonts.load('600 30px Hind')])}catch{}}
+async function postcard(g){const b=await getPic(pk('sun'));if(!b)return toast('Choose a sunrise photo first.');await fonts();const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#ffc42e';x.fillRect(0,0,1080,1350);const im=await load(b);cov(x,im,50,50,980,940);x.fillStyle='#3d0a1f';x.font='78px '+SH;wrap(x,`First sunrise ${g.y}`,54,1090,970,80,1);x.font='600 40px '+HI;const p=g.p.find(p=>p.n===g.me);wrap(x,p.n+(p.c?', '+p.c:''),56,1156,970,46,1);x.font='500 40px '+HI;wrap(x,dv('line'),56,1220,970,50,2);await out(c,`first-sunrise-${g.y}.jpg`)}
+async function recap(g){const c=await collage(g);if(!c)return toast('Add a photo or fill in one of the four last things first.');await out(c,`my-${g.y-1}.jpg`)}
+async function collage(g){const r=g.r[g.me]||{},im=[];for(let i=0;i<10;i++){const b=await getPic(pk(i));if(b)im.push(await load(b))}
+ if(!im.length&&!WORDS.some(w=>r[w[0]]))return null;await fonts();
+ const c=document.createElement('canvas');c.width=1080;c.height=1620;const x=c.getContext('2d');x.fillStyle='#d3202f';x.fillRect(0,0,1080,1620);x.fillStyle='#ff6a5c';x.beginPath();x.arc(930,120,330,0,7);x.fill();x.fillStyle='#fff6df';x.font='88px '+SH;wrap(x,`${g.me}’s ${g.y-1}`,54,146,970,90,1);
+ let y=196;const n=im.length;if(n){const cols=n<3?n:n<5?2:n===5||n===6||n===9?3:n<=8?4:5,rows=Math.ceil(n/cols),H=760,gp=12,h=(H-gp*(rows-1))/rows;im.forEach((m,i)=>{const rw=Math.floor(i/cols),k=rw===rows-1?n-cols*rw:cols,w=(972-gp*(k-1))/k;cov(x,m,54+(i-rw*cols)*(w+gp),y+rw*(h+gp),w,h)});y+=H+40}
+ const ws=WORDS.filter(w=>r[w[0]]);ws.forEach((w,i)=>{const a=54+(i%2)*492,b=y+Math.floor(i/2)*204;x.fillStyle='#fff6df';x.fillRect(a,b,480,188);x.fillStyle='#6b2f45';x.font='500 30px '+HI;x.fillText(w[1],a+22,b+46);x.fillStyle='#3d0a1f';x.font='42px '+SH;wrap(x,r[w[0]],a+22,b+100,436,50,2)});y+=Math.ceil(ws.length/2)*204;
+ if(r.award){x.fillStyle='#ffc42e';x.fillRect(54,y+8,972,108);x.fillStyle='#3d0a1f';x.font='46px '+SH;wrap(x,r.award,80,y+80,920,50,1)}
+ return c}
+
+/* ---- slideshow ---- */
+let st=null;
+async function play(g){const r=g.r[g.me]||{},sl=[];sl.push({big:`${g.me}’s ${g.y-1}`,sm:'Ten photos, four last things and one award'});
+ for(let i=0;i<10;i++){const b=await getPic(pk(i)),t=r['c'+i];if(b||t)sl.push({u:b?url(pk(i),b):'',big:t||PHOTOS[i],sm:t?PHOTOS[i]:''})}
+ const ws=WORDS.filter(w=>r[w[0]]);if(sl.length===1&&!ws.length)return toast('Add a photo or a caption first.');
+ if(ws.length)sl.push({ws:ws.map(w=>[w[1],r[w[0]]])});sl.push({big:r.award||'Now the group gives this year an award',sm:r.award?'The group’s award':'Choose one together: '+AWARD.slice(0,4).join(', ')});
+ sl[0].sm=`${sl.filter(s=>s.u).length||'No'} photos, and the story behind them`;if(sl.filter(s=>s.u).length===1)sl[0].sm='One photo, and the story behind it';
+ st={sl,i:0};show()}
+function show(){const s=st.sl[st.i],[c,k,d]=PAL[st.i%PAL.length];
+ layer.innerHTML=`<div id="story" role="dialog" aria-modal="true" aria-label="Slideshow" style="--c:${c};--k:${k};--d:${d};--r:${st.i%2?2.5:-2.5}deg"><div class="bars">${st.sl.map((_,i)=>`<i class="${i<=st.i?'on':''}"></i>`).join('')}</div><div class="slide" data-a="next"><div class="blob"></div>${s.u?`<img src="${s.u}" alt="">`:''}${s.ws?`<div class="sum">${s.ws.map(w=>`<div>${esc(w[0])}<b>${esc(w[1])}</b></div>`).join('')}</div>`:`<div class="big">${esc(s.big)}</div>${s.sm?`<small>${esc(s.sm)}</small>`:''}`}</div><div class="nav"><button data-a="prev"${st.i?'':' disabled style="opacity:.35"'}>Previous</button><button data-a="shut">Close</button><button data-a="next">${st.i<st.sl.length-1?'Next':'Finish'}</button></div></div>`;layer.querySelector('button[data-a=next]').focus({preventScroll:true})}
+const shut=()=>{st=null;layer.innerHTML=''};
+const step=n=>{if(!st)return;st.i+=n;if(st.i>=st.sl.length)shut();else{st.i=Math.max(0,st.i);show()}};
+addEventListener('keydown',e=>{if(!st)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')shut()});
+
+/* ---- sample ---- */
+function sample(){const y=defYear(),id='sample',o=y+'-12-31',E=(i,k,f,t,b,x)=>({k,g:id,i,f,t,o,b,h:'',w:'',m:'',d:'',...x});
+ const g={id,n:'The terrace gang',y,o,sample:1,me:'Asha',u:{},p:[{n:'Asha',c:'Bengaluru'},{n:'Kabir',c:'London'},{n:'Mei',c:'Singapore'},{n:'Tom',c:'Pune'}],e:{},r:{Asha:{c0:'The day the rain cancelled everything and we stayed in',c1:'Tom’s burnt dosa, somehow perfect',c4:'Kabir falling off a perfectly still boat',c9:'All of us, slightly out of focus',word:'Enough',song:'The one from the road trip',who:'My sister',done:'Learning to swim at 34',award:'Best plot twist'}}};
+ const dl=deal(g),dy=n=>dl[n].a.slice(0,8)+'14';
+ for(const e of [E('sa','s','Kabir','','A night train and breakfast at the other end.',{d:dy('Kabir'),o:dy('Kabir'),w:'In person',m:'₹2,000',h:'Pack a toothbrush'}),E('sb','s','Mei','','Everyone cooks the same recipe on a call.',{d:dy('Mei'),o:dy('Mei'),w:'On a video call',m:'₹500',h:'You will need one very ripe mango'}),E('sc','f','Tom','Asha','One airport pickup, at any hour'),E('sd','f','Asha','Mei','A handwritten postcard from my next trip'),E('se','p','Mei','Tom','A boat. Again.',{h:PRED[3]}),E('sf','l','Kabir','Asha','You were right about the job.'),E('sg','l','Asha','Tom','Thank you for the dosa.')])g.e[e.i]=e;
+ S.g[id]=g;S.cur=id;save()}
+
+/* ---- actions ---- */
+const A={
+ form(v){form=v||null;$('#form').innerHTML=formHtml();$('#form').scrollIntoView({block:'nearest'});$('#form').querySelector('input,textarea')?.focus({preventScroll:true})},
+ make(){const n=$('#gn').value.trim(),o=$('#go').value,seen=new Set,p=[];for(const l of $('#gp').value.split('\n')){const [a,...c]=l.split(','),q=a.trim().slice(0,30);if(q&&!seen.has(q.toLowerCase())){seen.add(q.toLowerCase());p.push({n:q,c:c.join(',').trim().slice(0,40)})}}
+  if(!n)return toast('Give the group a name.');if(p.length<2)return toast('Add at least two people, one per line.');if(p.length>24)return toast('A group can have up to 24 people.');if(!isD(o))return toast('Choose the day the box opens.');
+  const id=rid(),y=+o.slice(0,4);S.g[id]={id,n,y,o,p,q:p.length,e:{},u:{},r:{},me:null};S.cur=id;form=null;save();if(HOSTED)navigator.storage?.persist?.().catch(()=>{});go('home');A.invite()},
+ join(){const r=take($('#join').value);if(!r.joined)return toast(r.bad?'That code is incomplete. Copy the whole message and try again.':'There is no invitation in that text.');form=null;go('home');toast('You have joined '+G().n+'.')},
+ sample(){sample();go('home')},
+ open(v){S.cur=v;save();go('home')},
+ leave(){S.cur=null;form=null;save();go('home')},
+ del(v,b){if(b.dataset.sure){delete S.g[v];save();draw()}else{b.dataset.sure=1;b.textContent='Remove it from this phone?'}},
+ go(v){form=null;go(v)},
+ invite(){const g=G();extra=shareBox('Invite people',inviteMsg(g),'Post this in your group chat. Friends don’t need an account to play.');draw();$('#share').scrollIntoView({block:'nearest'})},
+ form2(){form=form==='people'?null:'people';draw()},
+ addp(){const g=G(),n=$('#an').value.trim();if(!n)return toast('Add a name.');if(g.p.some(p=>p.n.toLowerCase()===n.toLowerCase()))return toast('Someone already has that name.');if(g.p.length>23)return toast('A group can have up to 24 people.');const fix=Object.values(g.e).some(e=>e.k==='s');g.q??=g.p.length;g.p.push({n,c:$('#ac').value.trim()});if(!fix)g.q=g.p.length;form=null;save();A.invite()},
+ me(v){const g=G(),n=g.p[+v].n,was=g.me;g.me=n;whoOpen=false;extra='';save();draw();if(was&&was!==n){layer.innerHTML=`<div class="over"><div><h1>Pass the phone to ${esc(n)}</h1><div class="row" style="justify-content:center;margin-top:26px"><button data-a="shut">I’m ${esc(n)}</button></div></div></div>`;layer.querySelector('button').focus()}},
+ copy(){const t=$('#sharetxt');const ok=()=>toast('Copied.'),no=()=>{t.focus();t.select();toast('Select the text and copy it by hand.')};try{navigator.clipboard.writeText(t.value).then(ok,no)}catch{no()}},
+ drawp(){S.d[dk('card')]=pick(PRED,dv('card',PRED[0]));save();extra='';draw()},
+ drawf(){S.d[dk('body')]=pick(FAV,dv('body'));save();extra='';draw()},
+ again(){S.d[dk('again')]=1;save();draw()},
+ seal(k){const g=G(),b=dv('body').trim(),e={k,g:g.id,i:rid()+rid(),f:g.me,t:'',o:g.o,b,h:'',w:'',m:'',d:''};if(!b)return toast('Write something first.');
+  if(k==='s'){const q=deal(g)[g.me],d=$('#f-date').value;if(!isD(d)||d<q.a||d>q.z)return toast('Choose a date in '+q.l+' '+g.y+'.');const old=mine(g,'s')[0];if(old)e.i=old.i;Object.assign(e,{d,o:d,w:$('#f-how').value,m:$('#f-cost').value.trim(),h:$('#f-clue').value.trim()})}
+  else{e.t=$('#f-to').value;if(k==='p')e.h=dv('card',PRED[0]);const ed=dv('edit');if(ed&&g.e[ed]?.f===g.me)e.i=ed}
+  sealed(e,g);clearD('body','date','how','cost','clue','to','again','edit');if(k==='p'){S.d[dk('card')]=pick(PRED,e.h);save()}draw();$('#share').scrollIntoView({block:'center'})},
+ use(v){const g=G();g.u[v]?delete g.u[v]:g.u[v]=today();save();draw()},
+ paste(){const c=S.cur,r=take($('#paste').value);if(r.joined&&c)S.cur=c;save();draw();toast(r.got?`Added ${r.got} to the box.${r.bad?' '+r.bad+' came through incomplete.':''}`:r.bad?'That code is incomplete. Copy the whole message and try again.':r.lost?'That belongs to another group. Join it first.':'There was nothing new for the box.')},
+ backup(){const g=G();extra=shareBox('The whole box',`Everything in the ${g.n} box so far. Keep this message, and paste it into the game to rebuild the box.\n\n`+[gcode(g),...Object.values(g.e).map(enc)].join('\n'),'Save this somewhere safe, such as a message to yourself.');draw();$('#share').scrollIntoView({block:'center'})},
+ who(){whoOpen=true;draw()},
+ jump(v){$('#'+v).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+ mine(){const g=G();if(!g.me){whoOpen=true;draw();return toast('Choose your name first.')}if(!Object.values(g.e).some(e=>e.f===g.me))return toast('You haven’t sealed anything yet.');extra=shareBox('Everything you sealed',mineMsg(g),'Post this once in the group chat. Everyone pastes it into their box.');draw();$('#share').scrollIntoView({block:'center'})},
+ rewrite(v){const g=G(),e=g.e[v],V2={s:'surprise',p:'predict',f:'favour',l:'letter'}[e.k],set=(f,x)=>S.d[[S.cur,g.me,V2,f].join('|')]=x;set('body',e.b);if(e.k==='s'){set('again',1);set('date',e.d);set('how',e.w);set('cost',e.m);set('clue',e.h)}else{set('to',e.t);set('edit',e.i);if(e.k==='p')set('card',e.h)}save();go(V2);toast('Change it, seal it, then send it to the group again.')},
+ book(){book(G()).catch(e=>{console.error(e);toast('The book could not be made. Try again.')})},
+ ics(){saveFile(new Blob([icsText(G())],{type:'text/calendar'}),'year-in-a-box-dates.ics')},
+ savefile(){if(last)saveFile(last.b,last.name)},
+ sendfile(){if(!last)return;navigator.share({files:[new File([last.b],last.name,{type:last.b.type})]}).catch(e=>{if(e.name!=='AbortError')toast('Sending didn’t work. Save it and attach it instead.')})},
+ play(){play(G())},recap(){recap(G()).catch(()=>toast('The picture could not be made. Try again.'))},postcard(){postcard(G()).catch(()=>toast('The picture could not be made. Try again.'))},
+ rmpic(_,b){const el=b.previousElementSibling;delPic(pk(el.dataset.ph));el.querySelector('img')?.remove();el.parentElement.querySelector('[data-mv]')?.remove();b.remove()},
+ next(){step(1)},prev(){step(-1)},shut};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('input',e=>{const t=e.target,g=G();if(t.dataset.f){S.d[dk(t.dataset.f)]=t.value;save()}else if(t.dataset.r&&g?.me){(g.r[g.me]??={})[t.dataset.r]=t.value;save()}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.mv&&t.value!==''){const g=G(),a=t.dataset.mv,b=t.value,pa=await getPic(pk(a)),pb=await getPic(pk(b)),q=g.r[g.me]??={};pa?await putPic(pk(b),pa):await delPic(pk(b));pb?await putPic(pk(a),pb):await delPic(pk(a));[q['c'+a],q['c'+b]]=[q['c'+b]||'',q['c'+a]||''];save();draw();return toast('Moved to “'+PHOTOS[b]+'”.')}if(t.type!=='file'||!t.files[0])return;if('many' in t.dataset){const fs=[...t.files].sort((a,b)=>a.lastModified-b.lastModified);let n=0,bad=0;for(let i=0;i<10&&fs.length;i++)if(!await getPic(pk(i))){try{await putPic(pk(i),await shrink(fs[0]));n++}catch{bad++;i--}fs.shift()}t.value='';draw();return toast(`Added ${n} ${n===1?'photo':'photos'}. Move each one to the line it fits.${fs.length?' There was no room for '+fs.length+' more.':''}${bad?' '+bad+' couldn’t be opened.':''}`)}const el=t.closest('[data-ph]'),k=pk(el.dataset.ph);try{const b=await shrink(t.files[0]);await putPic(k,b);if(el.isConnected)showPic(el,k,b)}catch{toast('That photo couldn’t be opened. Try a JPEG or PNG.')}t.value=''});
+const inbox=()=>{let h=location.hash;try{h=decodeURIComponent(h)}catch{}if(!h.includes('BOX1:'))return false;const r=take(h);history.replaceState(null,'',BASE);if(!r.joined&&r.got){const id=dec(...h.match(/BOX1:([A-Za-z0-9+\/]+):([a-z0-9]+)/).slice(1))?.g;if(S.g[id]){S.cur=id;save()}}extra='';form=null;draw();toast(r.joined?'You have joined '+G().n+'. Choose your name.':r.got?'Added to your box.':r.lost?'Open your group’s invitation first, then tap this again.':r.bad?'That link is incomplete. Copy the whole message into the box instead.':'That is already in your box.');return true};
+addEventListener('hashchange',()=>{if(inbox())return;extra='';draw()});
+/* a republish reloads the page: keep the half-filled setup forms */
+const IDS=['gn','go','gp','join','an','ac','paste'],hot=window.claude?.hot;
+const boot=d=>{if(d?.s&&!kept)S=d.s;form=d?.form??null;draw();for(const [i,v] of Object.entries(d?.v||{})){const e=document.getElementById(i);if(e)e.value=v}inbox()};
+hot?.snapshot?.(()=>({s:S,form,v:Object.fromEntries(IDS.map(i=>[i,document.getElementById(i)?.value]).filter(x=>x[1]))}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
